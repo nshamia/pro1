@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام الرواتب</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="alert" role="alert" aria-live="assertive" hidden></div>
+<main id="loginBox" class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="brand-mark">P</div>
+    <h1 id="login-title">مرحباً بعودتك</h1>
+    <p class="subtitle">سجّل الدخول لإدارة كشوف المرتبات</p>
+    <form id="loginForm" class="form-grid">
+      <div class="field full">
+        <label for="login-email">البريد الإلكتروني</label>
+        <input id="login-email" name="email" type="email" placeholder="name@company.com" required>
+      </div>
+      <div class="field full">
+        <label for="login-password">كلمة المرور</label>
+        <input id="login-password" name="password" type="password" placeholder="أدخل كلمة المرور" required>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" style="width:100%">تسجيل الدخول</button>
+      </div>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+
+<div id="app" class="app-shell" hidden>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">P</div>
+      <strong>نظام الرواتب</strong>
+    </div>
+    <button id="logout" class="btn btn-secondary">تسجيل الخروج</button>
+  </header>
+
+  <main class="main">
+    <div class="page-heading">
+      <div>
+        <h1>نظرة عامة على الرواتب</h1>
+        <p>إدارة فريق العمل وسجلات الرواتب</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <article class="stat-card">
+        <div class="stat-icon">E</div>
+        <div><span>الموظفون</span><strong id="employeeCount">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon">$</div>
+        <div><span>سجلات الرواتب</span><strong id="salaryCount">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon">Σ</div>
+        <div><span>إجمالي المدفوع</span><strong id="salaryTotal">$0.00</strong></div>
+      </article>
+    </div>
+
+    <p id="appMsg" role="status"></p>
+
+    <div class="grid">
+      <section class="panel">
+        <header class="panel-header">
+          <h2>بيانات الموظف</h2>
+          <span class="badge">موظف</span>
+        </header>
+        <div class="panel-body">
+          <form id="empForm" class="form-grid">
+            <input type="hidden" name="id">
+            <div class="field full">
+              <label for="emp-name">الاسم الكامل</label>
+              <input id="emp-name" name="name" placeholder="أدخل اسم الموظف" required>
+            </div>
+            <div class="field full">
+              <label for="emp-position">المنصب</label>
+              <input id="emp-position" name="position" placeholder="أدخل المنصب" required>
+            </div>
+            <div class="field full">
+              <label for="emp-email">البريد الإلكتروني</label>
+              <input id="emp-email" name="email" type="email" placeholder="name@company.com">
+            </div>
+            <div class="field full">
+              <label for="emp-base-salary">الراتب الأساسي</label>
+              <input id="emp-base-salary" name="base_salary" type="number" min="0" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary">حفظ الموظف</button>
+              <button type="reset" class="btn btn-secondary">مسح</button>
+            </div>
+          </form>
+        </div>
+        <div class="scroll"><table>
+          <thead><tr><th>الاسم</th><th>المنصب</th><th>البريد الإلكتروني</th><th>الراتب الأساسي</th><th>الإجراءات</th></tr></thead>
+          <tbody id="empRows"></tbody>
+        </table></div>
+      </section>
+
+      <section class="panel">
+        <header class="panel-header">
+          <h2>مدفوعات الرواتب</h2>
+          <span class="badge">الرواتب</span>
+        </header>
+        <div class="panel-body">
+          <form id="salForm" class="form-grid">
+            <div class="field">
+              <label for="sal-employee">الموظف</label>
+              <select id="sal-employee" name="employee_id" required></select>
+            </div>
+            <div class="field">
+              <label for="sal-amount">المبلغ</label>
+              <input id="sal-amount" name="amount" type="number" min="0" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="field full">
+              <label for="sal-date">تاريخ الدفع</label>
+              <input id="sal-date" name="pay_date" type="date" required>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary">إضافة راتب</button>
+            </div>
+          </form>
+        </div>
+        <div class="scroll"><table>
+          <thead><tr><th>الموظف</th><th>المبلغ</th><th>تاريخ الدفع</th><th>الإجراءات</th></tr></thead>
+          <tbody id="salRows"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="app-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
